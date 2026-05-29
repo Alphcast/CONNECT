@@ -1,0 +1,184 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --color-connect: #1877f2;
+  --color-connect-hover: #166fe5;
+  --color-connect-light: #e7f3ff;
+  --color-messenger: #0084ff;
+  --color-online: #31a24c;
+}
+
+:root {
+  --bg-primary: #f0f2f5;
+  --bg-secondary: #ffffff;
+  --bg-third: #e4e6eb;
+  --bg-fourth: #f0f2f5;
+  --text-primary: #050505;
+  --text-secondary: #65676b;
+  --divider: #ced0d4;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.1);
+  --input-bg: #f0f2f5;
+  --hover-bg: #f0f2f5;
+  --card-bg: #ffffff;
+  --border-color: #e4e6eb;
+  --icon-color: #606770;
+  --overlay: rgba(0, 0, 0, 0.05);
+}
+
+.dark {
+  --bg-primary: #18191a;
+  --bg-secondary: #242526;
+  --bg-third: #3a3b3c;
+  --bg-fourth: #18191a;
+  --text-primary: #e4e6eb;
+  --text-secondary: #b0b3b8;
+  --divider: #3a3b3c;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --input-bg: #3a3b3c;
+  --hover-bg: #3a3b3c;
+  --card-bg: #242526;
+  --border-color: #3a3b3c;
+  --icon-color: #b0b3b8;
+  --overlay: rgba(255, 255, 255, 0.05);
+}
+
+body {
+  font-family: 'Segoe UI', Helvetica, Arial, sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  margin: 0;
+  padding: 0;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background-color: #bcc0c4;
+  border-radius: 4px;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background-color: #3a3b3c;
+}
+
+input:focus,
+textarea:focus {
+  outline: none;
+}
+
+/* ============ THEME UTILITY OVERRIDES ============ */
+
+/* Backgrounds */
+.bg-white, .bg-secondary-bg { background-color: var(--bg-secondary) !important; }
+.bg-gray-50, .bg-gray-100, .bg-fourth-bg { background-color: var(--bg-third) !important; }
+.bg-gray-200 { background-color: var(--bg-fourth) !important; }
+.bg-gray-50 { background-color: var(--hover-bg) !important; }
+.bg-blue-50 { background-color: color-mix(in srgb, var(--color-connect) 15%, var(--bg-secondary)) !important; }
+.bg-black\/50 { background-color: color-mix(in srgb, black 50%, var(--bg-primary)) !important; }
+.hover\:bg-gray-50:hover, .hover\:bg-gray-100:hover { background-color: var(--hover-bg) !important; }
+.hover\:bg-gray-200:hover { background-color: var(--bg-third) !important; }
+.hover\:bg-blue-50:hover { background-color: color-mix(in srgb, var(--color-connect) 15%, var(--bg-secondary)) !important; }
+.hover\:bg-red-50:hover { background-color: color-mix(in srgb, #e4405f 15%, var(--bg-secondary)) !important; }
+.group:hover .group-hover\:bg-black\/30 { background-color: color-mix(in srgb, black 30%, transparent) !important; }
+
+/* Text */
+.text-gray-500, .text-gray-600, .text-gray-700, .text-gray-800 { color: var(--text-primary) !important; }
+.text-gray-400, .text-gray-500 { color: var(--text-secondary) !important; }
+.text-gray-300 { color: var(--text-secondary) !important; }
+.text-gray-900 { color: var(--text-primary) !important; }
+.text-blue-500, .text-blue-600 { color: var(--color-connect) !important; }
+.hover\:text-gray-700:hover { color: var(--text-primary) !important; }
+.hover\:text-gray-600:hover { color: var(--text-primary) !important; }
+.group:hover .group-hover\:text-gray-700 { color: var(--text-primary) !important; }
+
+/* Border */
+.border-gray-100, .border-gray-200, .border-gray-300 { border-color: var(--border-color) !important; }
+.border-b-gray-200, .border-t-gray-200, .border-l-gray-200, .border-r-gray-200 { border-color: var(--border-color) !important; }
+.divide-gray-200 > * + * { border-color: var(--border-color) !important; }
+.hover\:border-gray-200:hover { border-color: var(--border-color) !important; }
+.border-blue-500 { border-color: var(--color-connect) !important; }
+
+/* Dividers */
+.border-t { border-color: var(--border-color) !important; }
+.border-b { border-color: var(--border-color) !important; }
+.w-px.h-8.bg-gray-200 { background-color: var(--border-color) !important; }
+hr { border-color: var(--border-color) !important; }
+
+/* Shadows */
+.shadow-sm, .shadow-md, .shadow-lg, .shadow-xl, .shadow-2xl {
+  box-shadow: var(--shadow-sm) !important;
+}
+
+/* Inputs */
+.bg-gray-100[type="text"],
+.bg-gray-100[type="email"],
+.bg-gray-100[type="password"],
+.bg-gray-100[type="search"],
+.bg-gray-100[type="number"],
+.bg-gray-100[type="date"],
+textarea.bg-gray-100,
+select.bg-gray-100 {
+  background-color: var(--input-bg) !important;
+  color: var(--text-primary) !important;
+}
+.bg-gray-100:focus,
+input:focus {
+  background-color: var(--bg-secondary) !important;
+}
+
+/* Placeholder */
+::placeholder { color: var(--text-secondary) !important; }
+
+/* Cards */
+.rounded-xl.bg-white.shadow-sm { background-color: var(--card-bg) !important; }
+
+/* Icons in buttons */
+.text-gray-500, .text-gray-600 { color: var(--icon-color) !important; }
+button svg.text-gray-500, button svg.text-gray-600 { color: var(--icon-color) !important; }
+
+/* Avatar backgrounds */
+.bg-gray-200, .bg-gray-300, .bg-gray-400 { background-color: var(--bg-third) !important; }
+
+/* Override for specific icon buttons */
+.p-2.hover\:bg-gray-100.rounded-full { color: var(--icon-color) !important; }
+
+/* Blue badge backgrounds */
+.bg-blue-600 { background-color: var(--color-connect) !important; }
+.hover\:bg-blue-700:hover { background-color: var(--color-connect-hover) !important; }
+.bg-blue-100 { background-color: color-mix(in srgb, var(--color-connect) 20%, var(--bg-secondary)) !important; }
+
+/* Fix specific header elements */
+header.bg-white { background-color: var(--bg-secondary) !important; }
+header .shadow-sm { box-shadow: var(--shadow-sm) !important; }
+
+/* Bottom nav */
+nav.fixed.bottom-0.bg-white { background-color: var(--bg-secondary) !important; }
+nav.fixed.bottom-0.border-t { border-top-color: var(--border-color) !important; }
+
+/* Chat box */
+.bg-white.rounded-t-xl.shadow-2xl { background-color: var(--bg-secondary) !important; }
+
+/* Dropdown menus */
+.bg-white.rounded-xl.shadow-2xl.border { background-color: var(--bg-secondary) !important; border-color: var(--border-color) !important; }
+
+/* Post cards and all div bg-white */
+div.bg-white { background-color: var(--bg-secondary) !important; }
+
+/* Prevent !important from breaking inline styles on images, etc */
+img.bg-white { background-color: transparent !important; }
+
+/* Specific overrides for elements that should stay their color */
+.bg-blue-600.text-white,
+button.bg-blue-600,
+.bg-blue-600 > * { color: white !important; }
+.bg-red-500.text-white { color: white !important; }
+.bg-green-500 { background-color: var(--color-online) !important; }
+
+/* Notification dot */
+.bg-red-500 { background-color: #e4405f !important; }
+
+/* Override announcement banners and keep white text on blue */
+button.bg-blue-600 .text-white { color: white !important; }
